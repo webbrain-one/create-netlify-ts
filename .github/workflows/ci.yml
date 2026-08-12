@@ -18,3 +18,12 @@ jobs:
 
       - name: Unit tests
         run: yarn test
+
+      - name: Build
+        run: yarn build
+
+      - name: Publish to npm
+        if: github.event_name == 'push'
+        run: |
+          echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}" > ~/.npmrc
+          npm publish
